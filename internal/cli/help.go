@@ -11,5 +11,4 @@ func PrintHelp() {
     fmt.Println("Commands:")
     fmt.Println("  help       Show this help message")
     fmt.Println("  version    Show application version")
-    fmt.Println("  db         Database management")
 }
