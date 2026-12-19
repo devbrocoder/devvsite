@@ -6,32 +6,32 @@ import (
 )
 
 const (
-    AppName    = "devvsite"
-    AppTitle   = "Devvsite - PHP Development Environment CLI"
-    AppVersion = "0.1.0"
+	AppName    = "devvsite"
+	AppTitle   = "Devvsite - PHP Development Environment CLI"
+	AppVersion = "0.1.0"
 )
-
 
 func Execute() error {
 	args := os.Args[1:]
-
 	if len(args) == 0 {
 		PrintHelp()
 		return nil
 	}
 
-	switch args[0] {
-	case "version":
-		PrintVersion()
+	cmd := args[0]
+	cmdArgs := args[1:]
 
+	switch cmd {
+	case "doctor":
+		return runDoctor(cmdArgs)
+	case "version", "-v", "--version":
+		PrintVersion()
 	case "help", "--help", "-h":
 		PrintHelp()
-
 	case "db":
-		return handleDatabase(args[1:])
-
+		return handleDatabase(cmdArgs)
 	default:
-		return fmt.Errorf("unknown command: %s", args[0])
+		return fmt.Errorf("unknown command: %s", cmd)
 	}
 
 	return nil
