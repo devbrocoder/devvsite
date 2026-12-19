@@ -2,7 +2,6 @@ package cli
 
 import (
 	"fmt"
-	// "devvsite/internal/system"
 )
 
 func runDoctor(args []string) error {
