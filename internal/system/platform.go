@@ -37,6 +37,7 @@ func DetectPlatform() PlatformInfo {
 	defer file.Close()
 
 	scanner := bufio.NewScanner(file)
+	
 	for scanner.Scan() {
 		line := scanner.Text()
 		key, val, ok := strings.Cut(line, "=")
@@ -53,6 +54,9 @@ func DetectPlatform() PlatformInfo {
 		case "PRETTY_NAME":
 			info.PrettyName = val
 		}
+	}
+	if err := scanner.Err(); err != nil {
+    return info
 	}
 
 	return info

@@ -39,7 +39,6 @@ func runDoctor(args []string) error {
 
 	var report doctorReport
 
-	// 1. Platform & init system
 	p := system.DetectPlatform()
 	if p.IsSupported() {
 		report.pass(fmt.Sprintf("Platform: %s (%s/%s)", p.PrettyName, p.OS, p.Arch))
@@ -48,7 +47,6 @@ func runDoctor(args []string) error {
 			p.PrettyName, p.OS, p.Arch, p.HasSystemd))
 	}
 
-	// 2. Privileges
 	switch {
 	case system.IsRoot():
 		user, err := system.RealUser()
@@ -63,7 +61,6 @@ func runDoctor(args []string) error {
 		report.warning("Privileges: non-root and sudo not found")
 	}
 
-	// 3. Required binaries
 	for _, bin := range []string{"nginx", "mysql", "php"} {
 		if system.CommandExists(bin) {
 			report.pass(fmt.Sprintf("Binary: %s found", bin))
@@ -72,7 +69,6 @@ func runDoctor(args []string) error {
 		}
 	}
 
-	// 4. Core services
 	for _, svc := range []string{"nginx", "mysql"} {
 		st := system.CheckService(svc)
 		switch {
@@ -85,7 +81,6 @@ func runDoctor(args []string) error {
 		}
 	}
 
-	// 5. Key paths & permissions
 	paths := []string{
 		"/etc/hosts",
 		"/etc/nginx/sites-available",
@@ -103,7 +98,6 @@ func runDoctor(args []string) error {
 		}
 	}
 
-	// Summary
 	fmt.Println("---------------")
 	fmt.Printf("Summary: %d ok, %d warning(s), %d failed\n", report.ok, report.warn, report.fail)
 

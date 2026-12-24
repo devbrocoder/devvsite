@@ -7,18 +7,14 @@ import (
 	"strconv"
 )
 
-// IsRoot reports whether the current process is running as root (UID 0).
 func IsRoot() bool {
 	return os.Geteuid() == 0
 }
 
-// CanSudo reports whether sudo is installed on the system.
 func CanSudo() bool {
 	return CommandExists("sudo")
 }
 
-// IsWritable checks whether the current user can open a file or directory for writing.
-// For files, it opens with O_WRONLY|O_APPEND without modifying contents.
 func IsWritable(path string) bool {
 	info, err := os.Stat(path)
 	if err != nil {
@@ -44,8 +40,6 @@ func IsWritable(path string) bool {
 	return true
 }
 
-// RealUser returns the original non-root username when run via sudo,
-// otherwise the current user's username.
 func RealUser() (string, error) {
 	if IsRoot() {
 		if sudoUser := os.Getenv("SUDO_USER"); sudoUser != "" {
@@ -59,8 +53,6 @@ func RealUser() (string, error) {
 	return u.Username, nil
 }
 
-// ChownToRealUser changes ownership of path back to the non-root user
-// when devvsite is executed with sudo. No-op if not running as root.
 func ChownToRealUser(path string) error {
 	if !IsRoot() {
 		return nil

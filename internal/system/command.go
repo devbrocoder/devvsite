@@ -7,13 +7,11 @@ import (
 	"strings"
 )
 
-// CommandExists checks if a binary is installed and available in PATH.
 func CommandExists(name string) bool {
 	_, err := exec.LookPath(name)
 	return err == nil
 }
 
-// Run executes a command and returns trimmed stdout, or an error containing stderr.
 func Run(name string, args ...string) (string, error) {
 	cmd := exec.Command(name, args...)
 
@@ -32,7 +30,6 @@ func Run(name string, args ...string) (string, error) {
 	return strings.TrimSpace(stdout.String()), nil
 }
 
-// RunWithSudo executes a command directly if already root, otherwise prepends sudo.
 func RunWithSudo(name string, args ...string) (string, error) {
 	if IsRoot() {
 		return Run(name, args...)
